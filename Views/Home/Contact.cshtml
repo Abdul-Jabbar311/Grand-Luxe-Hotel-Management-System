@@ -1,0 +1,95 @@
+@{
+    ViewData["Title"] = "Contact Us";
+    Layout = "_Layout";
+}
+
+<!-- PAGE HEADER -->
+<div style="background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1400') center/cover;padding:5rem 0;text-align:center;color:#fff;">
+    <h1 style="font-size:3rem">Contact Us</h1>
+    <p class="mt-2 opacity-75">We are at your service — reach out for reservations or inquiries</p>
+</div>
+
+<!-- CONTENT -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Info Cards -->
+            <div class="col-lg-4">
+                <div class="contact-info-card mb-4">
+                    <div class="contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                    <h5>Our Address</h5>
+                    <p class="text-muted mb-0">123 Luxury Avenue<br />New York, NY 10001<br />United States</p>
+                </div>
+                <div class="contact-info-card mb-4">
+                    <div class="contact-icon"><i class="bi bi-telephone-fill"></i></div>
+                    <h5>Phone</h5>
+                    <p class="text-muted mb-1">Reservations: <strong>+1 (800) 555-0199</strong></p>
+                    <p class="text-muted mb-0">Concierge: <strong>+1 (212) 555-0100</strong></p>
+                </div>
+                <div class="contact-info-card mb-4">
+                    <div class="contact-icon"><i class="bi bi-envelope-fill"></i></div>
+                    <h5>Email</h5>
+                    <p class="text-muted mb-1"><a href="mailto:reservations@grandluxe.com">reservations@grandluxe.com</a></p>
+                    <p class="text-muted mb-0"><a href="mailto:concierge@grandluxe.com">concierge@grandluxe.com</a></p>
+                </div>
+                <div class="contact-info-card">
+                    <div class="contact-icon"><i class="bi bi-clock-fill"></i></div>
+                    <h5>Hours</h5>
+                    <p class="text-muted mb-1">Check-in: <strong>3:00 PM</strong></p>
+                    <p class="text-muted mb-0">Check-out: <strong>11:00 AM</strong></p>
+                </div>
+            </div>
+
+            <!-- Enquiry Form (static — no backend action needed) -->
+            <div class="col-lg-8">
+                <div class="form-card">
+                    <h4 class="mb-4" style="font-family:'Playfair Display',serif">Send Us a Message</h4>
+
+                    @if (TempData["ContactSuccess"] != null)
+                    {
+                        <div class="alert alert-success">
+                            <i class="bi bi-check-circle me-2"></i>@TempData["ContactSuccess"]
+                        </div>
+                    }
+
+                    <form method="post" asp-controller="Home" asp-action="Contact">
+                        @Html.AntiForgeryToken()
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">First Name *</label>
+                                <input type="text" name="firstName" class="form-control" required placeholder="John" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Last Name *</label>
+                                <input type="text" name="lastName" class="form-control" required placeholder="Doe" />
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email Address *</label>
+                            <input type="email" name="email" class="form-control" required placeholder="john@example.com" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Subject</label>
+                            <input type="text" name="subject" class="form-control" placeholder="How can we help?" />
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">Message *</label>
+                            <textarea name="message" class="form-control" rows="6" required placeholder="Write your message here..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg px-5">
+                            <i class="bi bi-send me-2"></i>Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MAP PLACEHOLDER -->
+<div style="background:#e9ecef;height:300px;display:flex;align-items:center;justify-content:center;">
+    <div class="text-center text-muted">
+        <i class="bi bi-map fs-1 mb-2 d-block"></i>
+        <p>123 Luxury Avenue, New York, NY 10001</p>
+    </div>
+</div>

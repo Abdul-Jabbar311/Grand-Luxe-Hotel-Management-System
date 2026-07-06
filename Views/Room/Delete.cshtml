@@ -1,0 +1,52 @@
+@model GrandLuxeHotel.Models.Room
+@{
+    ViewData["Title"] = "Delete Room";
+    Layout = "_AdminLayout";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="form-card text-center">
+            <div class="mb-4" style="width:64px;height:64px;background:#f8d7da;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto;">
+                <i class="bi bi-trash fs-3 text-danger"></i>
+            </div>
+            <h4 class="mb-2">Delete Room?</h4>
+            <p class="text-muted mb-4">
+                You are about to permanently delete <strong>Room @Model.RoomNumber (@Model.RoomType)</strong>.
+                This action cannot be undone.
+            </p>
+
+            <div class="card border-0 bg-light rounded-3 text-start p-3 mb-4">
+                <div class="row g-2 small">
+                    <div class="col-6"><span class="text-muted">Room Number:</span> <strong>@Model.RoomNumber</strong></div>
+                    <div class="col-6"><span class="text-muted">Type:</span> <strong>@Model.RoomType</strong></div>
+                    <div class="col-6"><span class="text-muted">Price:</span> <strong>$@Model.Price.ToString("F2")/night</strong></div>
+                    <div class="col-6"><span class="text-muted">Status:</span> @Html.Raw(RoomHelper.StatusBadge(Model.Status))</div>
+                    <div class="col-12"><span class="text-muted">Bookings:</span> <strong>@Model.Bookings.Count existing booking(s)</strong></div>
+                </div>
+            </div>
+
+            @if (Model.Bookings.Count > 0)
+            {
+                <div class="alert alert-warning text-start small mb-4">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    This room has <strong>@Model.Bookings.Count booking(s)</strong>. Deletion is blocked to preserve booking history.
+                    Please delete those bookings first or mark the room as "Maintenance" instead.
+                </div>
+            }
+
+            <div class="d-flex gap-3 justify-content-center">
+                <a asp-controller="Room" asp-action="Index" class="btn btn-outline-secondary px-4">Cancel</a>
+                @if (Model.Bookings.Count == 0)
+                {
+                    <form asp-controller="Room" asp-action="Delete" asp-route-id="@Model.RoomId" method="post">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-danger px-4">
+                            <i class="bi bi-trash me-2"></i>Yes, Delete
+                        </button>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>

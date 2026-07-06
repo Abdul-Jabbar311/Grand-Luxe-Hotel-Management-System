@@ -1,0 +1,130 @@
+@model IEnumerable<GrandLuxeHotel.Models.Room>
+@{
+    ViewData["Title"] = "Grand Luxe Hotel";
+    Layout = "_Layout";
+}
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="hero">
+    <div>
+        <p style="letter-spacing:4px;font-size:.9rem;opacity:.7;text-transform:uppercase">Welcome to</p>
+        <h1>Grand Luxe Hotel</h1>
+        <p>Experience the pinnacle of luxury — impeccable design,<br />uncompromising service, and unforgettable moments.</p>
+        <a asp-controller="Home" asp-action="Rooms" class="btn-hero">Reserve Your Stay</a>
+    </div>
+</section>
+
+<!-- ═══════════════════ FEATURED ROOMS ═══════════════════ -->
+<section class="py-5 section-bg" id="featured-rooms">
+    <div class="container">
+        <div class="text-center mb-2">
+            <p class="text-uppercase" style="letter-spacing:3px;color:var(--gold);font-size:.85rem">Accommodations</p>
+            <h2 class="section-title">Featured Rooms &amp; Suites</h2>
+        </div>
+        <hr class="section-divider" />
+
+        @if (Model.Any())
+        {
+            <div class="row g-4">
+                @foreach (var room in Model)
+                {
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card room-card">
+                            <img src="@(string.IsNullOrEmpty(room.ImageUrl) ? RoomHelper.GetImage(room.RoomType) : room.ImageUrl)"
+                                 alt="@room.RoomType" />
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="card-title mb-0">@room.RoomType</h5>
+                                    <span class="badge badge-available">Available</span>
+                                </div>
+                                <p class="text-muted small mb-2">Room @room.RoomNumber</p>
+                                <p class="price-tag mb-3">
+                                    $@room.Price.ToString("F2")
+                                    <small class="text-muted fs-6 fw-normal"> / night</small>
+                                </p>
+                                <a asp-controller="Home" asp-action="RoomDetails" asp-route-id="@room.RoomId"
+                                   class="btn btn-primary w-100">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="text-center text-muted">No rooms available at the moment. Please check back soon.</p>
+        }
+
+        <div class="text-center mt-5">
+            <a asp-controller="Home" asp-action="Rooms" class="btn btn-outline-dark px-4 py-2">View All Rooms</a>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════ ABOUT ═══════════════════ -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=700" alt="Lobby" class="about-img" />
+            </div>
+            <div class="col-lg-6">
+                <p class="text-uppercase" style="letter-spacing:3px;color:var(--gold);font-size:.85rem">Our Story</p>
+                <h2 class="section-title mb-3">A Legacy of Excellence</h2>
+                <p class="text-muted mb-4">
+                    Nestled in the heart of the city, Grand Luxe Hotel has been setting the gold standard
+                    for luxury hospitality since 1985. Every detail — from handcrafted furnishings to
+                    locally sourced cuisine — is curated to create an unparalleled experience.
+                </p>
+                <div class="row g-3">
+                    <div class="col-6 d-flex gap-3">
+                        <div class="feature-icon"><i class="bi bi-award"></i></div>
+                        <div><strong>Award-Winning</strong><br /><small class="text-muted">5-Star Service</small></div>
+                    </div>
+                    <div class="col-6 d-flex gap-3">
+                        <div class="feature-icon"><i class="bi bi-geo-alt"></i></div>
+                        <div><strong>Prime Location</strong><br /><small class="text-muted">City Centre</small></div>
+                    </div>
+                    <div class="col-6 d-flex gap-3">
+                        <div class="feature-icon"><i class="bi bi-cup-hot"></i></div>
+                        <div><strong>Fine Dining</strong><br /><small class="text-muted">3 Restaurants</small></div>
+                    </div>
+                    <div class="col-6 d-flex gap-3">
+                        <div class="feature-icon"><i class="bi bi-water"></i></div>
+                        <div><strong>Luxury Spa</strong><br /><small class="text-muted">&amp; Pool</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════ WHY CHOOSE US ═══════════════════ -->
+<section class="py-5 section-bg">
+    <div class="container text-center">
+        <h2 class="section-title">Why Choose Grand Luxe</h2>
+        <hr class="section-divider" />
+        <div class="row g-4 mt-2">
+            <div class="col-md-3">
+                <i class="bi bi-shield-check fs-1" style="color:var(--gold)"></i>
+                <h5 class="mt-3">Secure Booking</h5>
+                <p class="text-muted small">SSL-encrypted, instant confirmation for every reservation.</p>
+            </div>
+            <div class="col-md-3">
+                <i class="bi bi-headset fs-1" style="color:var(--gold)"></i>
+                <h5 class="mt-3">24/7 Concierge</h5>
+                <p class="text-muted small">Our team is at your service around the clock.</p>
+            </div>
+            <div class="col-md-3">
+                <i class="bi bi-star fs-1" style="color:var(--gold)"></i>
+                <h5 class="mt-3">Premium Amenities</h5>
+                <p class="text-muted small">Spa, rooftop pool, fitness centre &amp; gourmet dining.</p>
+            </div>
+            <div class="col-md-3">
+                <i class="bi bi-geo-alt-fill fs-1" style="color:var(--gold)"></i>
+                <h5 class="mt-3">Central Location</h5>
+                <p class="text-muted small">Steps away from the city's finest attractions.</p>
+            </div>
+        </div>
+    </div>
+</section>

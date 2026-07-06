@@ -1,0 +1,155 @@
+@model GrandLuxeHotel.Models.ViewModels.BookingViewModel
+@{
+    ViewData["Title"] = "Book a Room";
+    Layout = "_Layout";
+}
+
+<!-- PAGE HEADER -->
+<div style="background:var(--dark);padding:3.5rem 0;text-align:center;color:#fff;">
+    <h1 style="font-size:2.5rem">Complete Your Reservation</h1>
+    <p class="mt-2 opacity-75">Please provide your details to finalise your stay at Grand Luxe</p>
+</div>
+
+<div class="container py-5">
+    <div class="row justify-content-center g-5">
+
+        <!-- ── Booking Form ── -->
+        <div class="col-lg-7">
+            <div class="form-card">
+                <h4 class="mb-4" style="font-family:'Playfair Display',serif">Guest Information</h4>
+
+                <form asp-controller="Booking" asp-action="Create" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="All" class="alert alert-danger" style="display:@(ViewData.ModelState.IsValid ? "none" : "block")"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="FullName" class="form-label"></label>
+                        <input asp-for="FullName" class="form-control" placeholder="John Doe" />
+                        <span asp-validation-for="FullName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" class="form-control" placeholder="john@example.com" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Phone" class="form-label"></label>
+                            <input asp-for="Phone" class="form-control" placeholder="+1 (555) 000-0000" />
+                            <span asp-validation-for="Phone" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <hr class="my-4" />
+                    <h5 class="mb-3" style="font-family:'Playfair Display',serif">Stay Details</h5>
+
+                    <div class="mb-3">
+                        <label asp-for="RoomId" class="form-label"></label>
+                        <select asp-for="RoomId" asp-items="ViewBag.RoomList" class="form-select" id="room-select">
+                            <option value="">Select a room...</option>
+                        </select>
+                        <span asp-validation-for="RoomId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label asp-for="CheckInDate" class="form-label"></label>
+                            <input asp-for="CheckInDate" type="date" class="form-control" id="checkin" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                            <span asp-validation-for="CheckInDate" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="CheckOutDate" class="form-label"></label>
+                            <input asp-for="CheckOutDate" type="date" class="form-control" id="checkout" min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" />
+                            <span asp-validation-for="CheckOutDate" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                        <i class="bi bi-calendar-check me-2"></i>Confirm Reservation
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ── Summary Sidebar ── -->
+        <div class="col-lg-4">
+            <div class="form-card sticky-top" style="top:80px">
+                <h5 class="mb-3" style="font-family:'Playfair Display',serif">Price Summary</h5>
+                <div id="summary-placeholder" class="text-center text-muted py-3">
+                    <i class="bi bi-door-open fs-2 d-block mb-2"></i>
+                    Select a room and dates to see the total.
+                </div>
+                <div id="summary-content" style="display:none">
+                    <hr />
+                    <div class="d-flex justify-content-between small mb-2">
+                        <span class="text-muted">Check-in</span>
+                        <strong id="sum-in">—</strong>
+                    </div>
+                    <div class="d-flex justify-content-between small mb-2">
+                        <span class="text-muted">Check-out</span>
+                        <strong id="sum-out">—</strong>
+                    </div>
+                    <div class="d-flex justify-content-between small mb-2">
+                        <span class="text-muted">Nights</span>
+                        <strong id="sum-nights">—</strong>
+                    </div>
+                    <div class="d-flex justify-content-between small mb-2">
+                        <span class="text-muted">Rate/night</span>
+                        <strong id="sum-rate">—</strong>
+                    </div>
+                    <hr />
+                    <div class="d-flex justify-content-between fw-bold">
+                        <span>Estimated Total</span>
+                        <span class="price-tag" id="sum-total">—</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+    <script>
+        // Room prices passed from controller
+        const roomPrices = @Html.Raw(ViewBag.RoomPrices ?? "{}");
+
+        function updateSummary() {
+            const roomId  = parseInt(document.getElementById('room-select').value);
+            const inVal   = document.getElementById('checkin').value;
+            const outVal  = document.getElementById('checkout').value;
+
+            if (!roomId || !inVal || !outVal) {
+                document.getElementById('summary-placeholder').style.display = '';
+                document.getElementById('summary-content').style.display = 'none';
+                return;
+            }
+            const inDate  = new Date(inVal);
+            const outDate = new Date(outVal);
+            const nights  = Math.round((outDate - inDate) / 86400000);
+            if (nights <= 0) return;
+
+            const rate  = roomPrices[roomId] || 0;
+            const total = (nights * rate).toFixed(2);
+
+            document.getElementById('sum-in').textContent     = inDate.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+            document.getElementById('sum-out').textContent    = outDate.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+            document.getElementById('sum-nights').textContent = nights + ' night' + (nights !== 1 ? 's' : '');
+            document.getElementById('sum-rate').textContent   = '$' + parseFloat(rate).toFixed(2);
+            document.getElementById('sum-total').textContent  = '$' + total;
+
+            document.getElementById('summary-placeholder').style.display = 'none';
+            document.getElementById('summary-content').style.display = '';
+        }
+
+        document.getElementById('room-select').addEventListener('change', updateSummary);
+        document.getElementById('checkin').addEventListener('change', function () {
+            document.getElementById('checkout').min = this.value;
+            updateSummary();
+        });
+        document.getElementById('checkout').addEventListener('change', updateSummary);
+        updateSummary();
+    </script>
+}

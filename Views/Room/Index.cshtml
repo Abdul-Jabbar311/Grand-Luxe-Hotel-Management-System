@@ -1,0 +1,69 @@
+@model IEnumerable<GrandLuxeHotel.Models.Room>
+@{
+    ViewData["Title"] = "Room Management";
+    Layout = "_AdminLayout";
+}
+
+<div class="d-flex justify-content-end mb-3">
+    <a asp-controller="Room" asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i>Add Room
+    </a>
+</div>
+
+<div class="admin-table">
+    <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
+        <h6 class="mb-0 fw-bold">All Rooms</h6>
+        <span class="badge bg-secondary">@Model.Count() room@(Model.Count() != 1 ? "s" : "")</span>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Room No.</th>
+                        <th>Type</th>
+                        <th>Price / Night</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{ int idx = 1; }
+                    @foreach (var room in Model)
+                    {
+                        <tr>
+                            <td class="text-muted small">@idx++</td>
+                            <td><strong>Room @room.RoomNumber</strong></td>
+                            <td>@room.RoomType</td>
+                            <td>$@room.Price.ToString("F2")</td>
+                            <td>@Html.Raw(RoomHelper.StatusBadge(room.Status))</td>
+                            <td>
+                                <div class="d-flex gap-2">
+                                    <a asp-controller="Room" asp-action="Edit" asp-route-id="@room.RoomId"
+                                       class="btn btn-sm btn-outline-primary" title="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a asp-controller="Room" asp-action="Delete" asp-route-id="@room.RoomId"
+                                       class="btn btn-sm btn-outline-danger" title="Delete">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="text-center p-5">
+            <i class="bi bi-door-open fs-1 text-muted"></i>
+            <p class="mt-3 text-muted">No rooms found.</p>
+            <a asp-controller="Room" asp-action="Create" class="btn btn-primary mt-2">Add First Room</a>
+        </div>
+    }
+</div>

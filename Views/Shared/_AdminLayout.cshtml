@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — Grand Luxe Admin</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/style.css" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+<div class="admin-wrapper">
+
+    <!-- ═══════════════ SIDEBAR ═══════════════ -->
+    <aside class="admin-sidebar">
+        <a asp-controller="Admin" asp-action="Dashboard" class="sidebar-brand">
+            <i class="bi bi-building me-2"></i>Grand Luxe
+        </a>
+        <nav class="sidebar-nav mt-2">
+            <a asp-controller="Admin" asp-action="Dashboard"
+               class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Admin" ? "active" : "")">
+                <i class="bi bi-grid"></i>Dashboard
+            </a>
+            <a asp-controller="Room" asp-action="Index"
+               class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Room" ? "active" : "")">
+                <i class="bi bi-door-open"></i>Rooms
+            </a>
+            <a asp-controller="Customer" asp-action="Index"
+               class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Customer" ? "active" : "")">
+                <i class="bi bi-people"></i>Customers
+            </a>
+            <a asp-controller="BookingManagement" asp-action="Index"
+               class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "BookingManagement" ? "active" : "")">
+                <i class="bi bi-calendar-check"></i>Bookings
+            </a>
+            <a asp-controller="Home" asp-action="Index">
+                <i class="bi bi-house"></i>View Website
+            </a>
+            <form asp-controller="Admin" asp-action="Logout" method="post" style="margin:0">
+                @Html.AntiForgeryToken()
+                <button type="submit" style="display:flex;align-items:center;gap:.75rem;padding:.85rem 1.5rem;color:#f87171;background:none;border:none;width:100%;font-size:.9rem;border-left:3px solid transparent;cursor:pointer;">
+                    <i class="bi bi-box-arrow-right"></i>Logout
+                </button>
+            </form>
+        </nav>
+    </aside>
+
+    <!-- ═══════════════ CONTENT ═══════════════ -->
+    <div class="admin-content">
+        <div class="admin-topbar">
+            <h5>@ViewData["Title"]</h5>
+            <span class="text-muted small">Welcome, <strong>@Context.Session.GetString("AdminUsername")</strong></span>
+        </div>
+
+        @* Global success / error alerts *@
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                <i class="bi bi-check-circle me-2"></i>@TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+                <i class="bi bi-exclamation-circle me-2"></i>@TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        @RenderBody()
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,186 @@
+@model GrandLuxeHotel.Models.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_AdminLayout";
+}
+
+<!-- ── Stat Cards ── -->
+<div class="row g-4 mb-4">
+    <div class="col-md-3 col-6">
+        <div class="stat-card bg-stat-1">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label">Total Rooms</div>
+                    <div class="stat-value">@Model.TotalRooms</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-door-open"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="stat-card bg-stat-2">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label">Total Customers</div>
+                    <div class="stat-value">@Model.TotalCustomers</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-people"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="stat-card bg-stat-3">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label">Total Bookings</div>
+                    <div class="stat-value">@Model.TotalBookings</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-calendar-check"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="stat-card bg-stat-4">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label">Total Revenue</div>
+                    <div class="stat-value" style="font-size:1.6rem">$@Model.TotalRevenue.ToString("N0")</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-currency-dollar"></i></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ── Availability + Quick Actions ── -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-5">
+        <div class="form-card h-100">
+            <h6 class="fw-bold mb-4">Room Availability</h6>
+
+            @{
+                double availPct = Model.TotalRooms > 0
+                    ? (double)Model.AvailableRooms / Model.TotalRooms * 100 : 0;
+                double occPct = Model.TotalRooms > 0
+                    ? (double)Model.OccupiedRooms / Model.TotalRooms * 100 : 0;
+                double mntPct = Model.TotalRooms > 0
+                    ? (double)Model.MaintenanceRooms / Model.TotalRooms * 100 : 0;
+            }
+
+            <div class="d-flex align-items-center mb-3">
+                <div class="flex-shrink-0 me-3" style="width:44px;height:44px;background:#d4edda;border-radius:50%;display:flex;align-items:center;justify-content:center">
+                    <i class="bi bi-check-circle-fill text-success fs-5"></i>
+                </div>
+                <div class="flex-grow-1">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="small fw-semibold">Available</span>
+                        <span class="small text-muted">@Model.AvailableRooms rooms</span>
+                    </div>
+                    <div class="progress" style="height:8px">
+                        <div class="progress-bar bg-success" style="width:@availPct.ToString("F0")%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center mb-3">
+                <div class="flex-shrink-0 me-3" style="width:44px;height:44px;background:#f8d7da;border-radius:50%;display:flex;align-items:center;justify-content:center">
+                    <i class="bi bi-x-circle-fill text-danger fs-5"></i>
+                </div>
+                <div class="flex-grow-1">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="small fw-semibold">Occupied</span>
+                        <span class="small text-muted">@Model.OccupiedRooms rooms</span>
+                    </div>
+                    <div class="progress" style="height:8px">
+                        <div class="progress-bar bg-danger" style="width:@occPct.ToString("F0")%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center">
+                <div class="flex-shrink-0 me-3" style="width:44px;height:44px;background:#fff3cd;border-radius:50%;display:flex;align-items:center;justify-content:center">
+                    <i class="bi bi-wrench-adjustable-circle-fill text-warning fs-5"></i>
+                </div>
+                <div class="flex-grow-1">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="small fw-semibold">Maintenance</span>
+                        <span class="small text-muted">@Model.MaintenanceRooms rooms</span>
+                    </div>
+                    <div class="progress" style="height:8px">
+                        <div class="progress-bar bg-warning" style="width:@mntPct.ToString("F0")%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="form-card h-100">
+            <h6 class="fw-bold mb-4">Quick Actions</h6>
+            <div class="row g-3">
+                <div class="col-6">
+                    <a asp-controller="Room" asp-action="Create" class="btn btn-outline-primary w-100 py-3">
+                        <i class="bi bi-plus-circle d-block fs-3 mb-1"></i>Add Room
+                    </a>
+                </div>
+                <div class="col-6">
+                    <a asp-controller="Room" asp-action="Index" class="btn btn-outline-secondary w-100 py-3">
+                        <i class="bi bi-door-open d-block fs-3 mb-1"></i>Manage Rooms
+                    </a>
+                </div>
+                <div class="col-6">
+                    <a asp-controller="Customer" asp-action="Index" class="btn btn-outline-secondary w-100 py-3">
+                        <i class="bi bi-people d-block fs-3 mb-1"></i>Customers
+                    </a>
+                </div>
+                <div class="col-6">
+                    <a asp-controller="BookingManagement" asp-action="Index" class="btn btn-outline-secondary w-100 py-3">
+                        <i class="bi bi-calendar-check d-block fs-3 mb-1"></i>Bookings
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ── Recent Bookings ── -->
+<div class="admin-table">
+    <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
+        <h6 class="mb-0 fw-bold">Recent Bookings</h6>
+        <a asp-controller="BookingManagement" asp-action="Index" class="btn btn-sm btn-outline-primary">View All</a>
+    </div>
+    @if (Model.RecentBookings.Any())
+    {
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Guest</th>
+                        <th>Room</th>
+                        <th>Check-In</th>
+                        <th>Check-Out</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var b in Model.RecentBookings)
+                    {
+                        <tr>
+                            <td><strong>#@b.BookingId</strong></td>
+                            <td>@b.Customer?.FullName</td>
+                            <td>Room @b.Room?.RoomNumber</td>
+                            <td>@b.CheckInDate.ToString("MMM dd, yyyy")</td>
+                            <td>@b.CheckOutDate.ToString("MMM dd, yyyy")</td>
+                            <td><strong>$@b.TotalAmount.ToString("F2")</strong></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <p class="text-muted text-center p-3">No bookings yet.</p>
+    }
+</div>

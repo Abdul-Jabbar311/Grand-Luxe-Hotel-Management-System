@@ -1,0 +1,128 @@
+/* =====================================================
+   Grand Luxe Hotel Management System - Custom Styles
+   ASP.NET Core MVC Edition
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap');
+
+/* ---------- CSS Variables ---------- */
+:root {
+  --gold:       #8B6914;
+  --gold-light: #C9A84C;
+  --dark:       #1a1a1a;
+  --dark-bg:    #111111;
+  --cream:      #F9F5EE;
+  --muted:      #6c757d;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+body { font-family: 'Open Sans', sans-serif; color: #333; }
+h1, h2, h3, h4, h5, h6 { font-family: 'Playfair Display', serif; }
+a { text-decoration: none; color: inherit; }
+
+/* ---------- Navbar ---------- */
+.navbar-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff !important;
+  letter-spacing: 1px;
+}
+.navbar { background: var(--dark) !important; padding: 1rem 0; }
+.navbar .nav-link { color: rgba(255,255,255,.85) !important; font-size: .9rem; padding: .5rem 1rem !important; transition: color .2s; }
+.navbar .nav-link:hover, .navbar .nav-link.active { color: var(--gold-light) !important; }
+.btn-gold { background: var(--gold); color: #fff !important; border: none; padding: .45rem 1.25rem; font-size: .85rem; letter-spacing: .5px; border-radius: 2px; transition: background .2s; }
+.btn-gold:hover { background: var(--gold-light); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; min-height: 92vh;
+  background: linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+              url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1600') center/cover no-repeat;
+  display: flex; align-items: center; justify-content: center; text-align: center; color: #fff;
+}
+.hero h1 { font-size: clamp(2.5rem,6vw,5rem); letter-spacing: 2px; margin-bottom: 1rem; }
+.hero p  { font-size: 1.15rem; opacity: .88; margin-bottom: 2rem; }
+.btn-hero { border: 2px solid #fff; color: #fff; padding: .75rem 2.5rem; font-size: 1rem; letter-spacing: 1px; background: transparent; transition: all .25s; cursor: pointer; display: inline-block; }
+.btn-hero:hover { background: #fff; color: var(--dark); }
+
+/* ---------- Section ---------- */
+.section-title { font-size: 2.1rem; color: var(--dark); margin-bottom: .5rem; }
+.section-divider { width: 60px; height: 3px; background: var(--gold); margin: .75rem auto 2.5rem; border: none; }
+.section-bg { background: var(--cream); }
+
+/* ---------- Room Card ---------- */
+.room-card { border: none; border-radius: 4px; overflow: hidden; box-shadow: 0 2px 18px rgba(0,0,0,.09); transition: transform .25s,box-shadow .25s; height: 100%; }
+.room-card:hover { transform: translateY(-6px); box-shadow: 0 8px 32px rgba(0,0,0,.13); }
+.room-card img { width: 100%; height: 220px; object-fit: cover; }
+.room-card .card-body { padding: 1.25rem; }
+.room-card .card-title { font-size: 1.2rem; font-family: 'Playfair Display',serif; }
+.badge-available   { background: #198754; color: #fff; padding: .3em .65em; border-radius: .375rem; font-size: .75em; font-weight: 700; }
+.badge-occupied    { background: #dc3545; color: #fff; padding: .3em .65em; border-radius: .375rem; font-size: .75em; font-weight: 700; }
+.badge-maintenance { background: #fd7e14; color: #fff; padding: .3em .65em; border-radius: .375rem; font-size: .75em; font-weight: 700; }
+.price-tag { font-size: 1.4rem; font-weight: 700; color: var(--gold); }
+
+/* ---------- About ---------- */
+.about-img { width: 100%; border-radius: 4px; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+.feature-icon { width: 50px; height: 50px; background: var(--gold); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: .75rem; }
+
+/* ---------- Stat Cards ---------- */
+.stat-card { border: none; border-radius: 6px; padding: 1.75rem 1.5rem; color: #fff; box-shadow: 0 4px 18px rgba(0,0,0,.15); }
+.stat-card .stat-icon  { font-size: 2.5rem; opacity: .8; }
+.stat-card .stat-value { font-size: 2.2rem; font-weight: 700; }
+.stat-card .stat-label { font-size: .9rem; opacity: .85; }
+.bg-stat-1 { background: linear-gradient(135deg,#667eea,#764ba2); }
+.bg-stat-2 { background: linear-gradient(135deg,#f093fb,#f5576c); }
+.bg-stat-3 { background: linear-gradient(135deg,#4facfe,#00f2fe); }
+.bg-stat-4 { background: linear-gradient(135deg,#43e97b,#38f9d7); }
+
+/* ---------- Admin Sidebar ---------- */
+.admin-wrapper { display: flex; min-height: 100vh; }
+.admin-sidebar { width: 250px; min-height: 100vh; background: var(--dark); padding: 0; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.sidebar-brand { padding: 1.5rem; font-family: 'Playfair Display',serif; font-size: 1.3rem; color: var(--gold-light); border-bottom: 1px solid rgba(255,255,255,.08); display: block; }
+.sidebar-nav a { display: flex; align-items: center; gap: .75rem; padding: .85rem 1.5rem; color: rgba(255,255,255,.7); font-size: .9rem; border-left: 3px solid transparent; transition: all .2s; }
+.sidebar-nav a:hover, .sidebar-nav a.active { color: #fff; background: rgba(255,255,255,.06); border-left-color: var(--gold); }
+.admin-content { flex: 1; background: #f4f6f9; padding: 2rem; }
+.admin-topbar { background: #fff; padding: .85rem 1.5rem; border-bottom: 1px solid #e0e0e0; display: flex; align-items: center; justify-content: space-between; margin: -2rem -2rem 2rem -2rem; }
+.admin-topbar h5 { font-size: 1rem; margin: 0; font-family: 'Open Sans',sans-serif; font-weight: 600; }
+
+/* ---------- Admin Table ---------- */
+.admin-table { background: #fff; border-radius: 6px; box-shadow: 0 1px 10px rgba(0,0,0,.06); overflow: hidden; }
+.admin-table .table { margin: 0; }
+.admin-table .table thead th { background: var(--dark); color: #fff; font-weight: 600; font-size: .85rem; letter-spacing: .5px; border: none; padding: 1rem; }
+.admin-table .table td { padding: .85rem 1rem; vertical-align: middle; }
+.admin-table .table tbody tr:hover { background: #f8f9fa; }
+
+/* ---------- Form Card ---------- */
+.form-card { background: #fff; border-radius: 6px; box-shadow: 0 1px 10px rgba(0,0,0,.06); padding: 2rem; }
+.form-label { font-weight: 600; font-size: .88rem; color: #555; }
+.form-control:focus, .form-select:focus { border-color: var(--gold); box-shadow: 0 0 0 .2rem rgba(139,105,20,.2); }
+.btn-primary { background: var(--gold); border-color: var(--gold); }
+.btn-primary:hover { background: var(--gold-light); border-color: var(--gold-light); }
+
+/* ---------- Contact ---------- */
+.contact-info-card { border: none; border-radius: 6px; box-shadow: 0 2px 16px rgba(0,0,0,.08); padding: 2rem; height: 100%; }
+.contact-icon { width: 48px; height: 48px; background: var(--gold); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; margin-bottom: 1rem; }
+
+/* ---------- Footer ---------- */
+footer { background: var(--dark-bg); color: rgba(255,255,255,.7); padding: 3.5rem 0 1.5rem; }
+footer h5 { color: var(--gold-light); font-family: 'Playfair Display',serif; margin-bottom: 1.25rem; }
+footer a { color: rgba(255,255,255,.6); font-size: .9rem; display: block; margin-bottom: .4rem; }
+footer a:hover { color: var(--gold-light); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.08); margin-top: 2rem; padding-top: 1.25rem; text-align: center; font-size: .85rem; }
+
+/* ---------- Login Page ---------- */
+.login-page { min-height: 100vh; background: linear-gradient(135deg,var(--dark) 50%,#2c2416 100%); display: flex; align-items: center; justify-content: center; }
+.login-card { background: #fff; border-radius: 8px; padding: 3rem 2.5rem; width: 100%; max-width: 420px; box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+.login-card .logo { font-family: 'Playfair Display',serif; font-size: 1.8rem; color: var(--gold); text-align: center; margin-bottom: 1.75rem; }
+
+/* ---------- Success Page ---------- */
+.success-box { text-align: center; padding: 3rem 2rem; max-width: 650px; margin: 5rem auto; }
+.success-icon { width: 80px; height: 80px; background: #d4edda; color: #198754; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 0 auto 1.5rem; }
+
+/* ---------- Responsive Admin ---------- */
+@media (max-width: 768px) {
+  .admin-sidebar { display: none; }
+  .admin-content { padding: 1rem; }
+}
